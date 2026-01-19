@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জননেতা - ব্যক্তিগত ওয়েবসাইট</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- সাধারণ সেটিংস (CSS) --- */
+        :root {
+            --primary-color: #006a4e; /* বাংলাদেশ গ্রিন */
+            --secondary-color: #f42a41; /* লাল */
+            --text-dark: #333;
+            --text-light: #fff;
+            --bg-light: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- নেভিগেশন বার --- */
+        .navbar {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- হিরো সেকশন (ব্যানার) --- */
+        .hero {
+            background: linear-gradient(rgba(0, 106, 78, 0.8), rgba(0, 106, 78, 0.8)), url('https://images.unsplash.com/photo-1541872703-74c5963631df?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #d61c32;
+        }
+
+        /* --- পরিচিতি সেকশন --- */
+        .section {
+            padding: 60px 20px;
+        }
+
+        .about-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+        }
+
+        /* --- ভিশন ও এজেন্ডা --- */
+        .vision {
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .vision .container {
+            display: block;
+        }
+
+        .vision-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* --- যোগাযোগ ফর্ম --- */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        /* --- ফুটার --- */
+        footer {
+            background: #222;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .social-icons {
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- মোবাইল রেসপন্সিভনেস --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+            }
+
+            .nav-links {
+                margin-top: 15px;
+            }
+
+            .nav-links li {
+                margin: 0 10px;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">জননেতা <span>আশরাফুল</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">হোম</a></li>
+                <li><a href="#about">পরিচিতি</a></li>
+                <li><a href="#vision">উন্নয়ন ভাবনা</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <h1>দেশ গড়ার প্রত্যয়ে, আপনার পাশে</h1>
+        <p>আসুন, একসাথে একটি সুখী ও সমৃদ্ধশালী বাংলাদেশ গড়ে তুলি। তারুণ্যের শক্তি ও অভিজ্ঞতার সমন্বয়ে আমাদের এই পথচলা।</p>
+        <a href="#contact" class="btn">আমাদের সাথে যোগ দিন</a>
+    </header>
+
+    
+
+    <section id="about" class="section">
+        <div class="about-container">
+            <div class="about-img">
+                <img src="https://placehold.co/600x400/006a4e/ffffff?text=Politician+Photo" alt="রাজনৈতিক ব্যক্তিত্ব">
+            </div>
+            <div class="about-text">
+                <h2 class="section-title">আমার সম্পর্কে</h2>
+                <p>আমি <strong>আশরাফুল ইসলাম</strong>, আপনাদের মাটির সন্তান। ছাত্রজীবন থেকেই আমি দেশ ও সমাজের সেবায় নিজেকে নিয়োজিত রেখেছি। আমার লক্ষ্য কেবল ক্ষমতা নয়, বরং সমাজের তৃণমূল মানুষের মুখে হাসি ফোটানো।</p>
+                <br>
+                <p>গত ১০ বছর ধরে শিক্ষা, স্বাস্থ্য এবং অবকাঠামোগত উন্নয়নে আমি নিরলসভাবে কাজ করে যাচ্ছি। সততা এবং নিষ্ঠাই আমার রাজনীতির মূল শক্তি।</p>
+                <br>
+                <a href="#" class="btn" style="background: var(--primary-color);">আরও জানুন</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" class="section vision">
+        <div class="container">
+            <h2 class="section-title" style="display: inline-block;">ভবিষ্যৎ পরিকল্পনা</h2>
+            <div class="vision-cards">
+                <div class="card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>শিক্ষা ব্যবস্থার উন্নয়ন</h3>
+                    <p>প্রতিটি গ্রামে আধুনিক স্কুল ও লাইব্রেরি স্থাপন এবং দরিদ্র মেধাবী শিক্ষার্থীদের জন্য বৃত্তির ব্যবস্থা করা।</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-road"></i>
+                    <h3>অবকাঠামো উন্নয়ন</h3>
+                    <p>রাস্তাঘাট সংস্কার, ড্রেনেজ ব্যবস্থার উন্নতি এবং আধুনিক বর্জ্য ব্যবস্থাপনা নিশ্চিত করা।</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>স্বাস্থ্যসেবা</h3>
+                    <p>বিনামূল্যে চিকিৎসা ক্যাম্প এবং প্রতিটি ওয়ার্ডে কমিউনিটি ক্লিনিক সেবা নিশ্চিত করা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="contact-container">
+            <h2 class="section-title" style="display: inline-block;">যোগাযোগ করুন</h2>
+            <p style="margin-bottom: 30px;">আপনার যেকোনো মতামত বা অভিযোগ জানাতে নিচের ফর্মটি পূরণ করুন।</p>
+            
+            <form>
+                <div class="form-group">
+                    <label>আপনার নাম</label>
+                    <input type="text" placeholder="নাম লিখুন">
+                </div>
+                <div class="form-group">
+                    <label>ইমেইল / মোবাইল</label>
+                    <input type="text" placeholder="ইমেইল বা মোবাইল নম্বর">
+                </div>
+                <div class="form-group">
+                    <label>আপনার বার্তা</label>
+                    <textarea rows="5" placeholder="আপনার বার্তা লিখুন..."></textarea>
+                </div>
+                <button type="submit" class="btn">বার্তা পাঠান</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>&copy; ২০২৪ আশরাফুল ইসলাম। সর্বস্বত্ব সংরক্ষিত।</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #aaa;">দেশ ও মানুষের সেবায় সর্বদা নিয়োজিত</p>
+    </footer>
+
+</body>
+</html>
